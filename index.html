@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Hijo del Elefante - Pop-Up Interactivo</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="module">
+        const { useState } = React;
+        const e = React.createElement;
+
+        function PopUpBookSimulator() {
+            const [currentPage, setCurrentPage] = useState(0);
+            const [noseStretch, setNoseStretch] = useState(0);
+            const [trunkPosition, setTrunkPosition] = useState(0);
+            const [mouseFlying, setMouseFlying] = useState(false);
+
+            const pages = [
+                {
+                    title: "PORTADA",
+                    description: "El hijo del elefante",
+                    scene: e('div', { className: "relative w-full h-96 bg-gradient-to-b from-orange-300 to-yellow-200 flex items-center justify-center overflow-hidden" },
+                        e('div', { className: "absolute left-10 top-20 w-16 h-32 bg-green-700 rounded-t-full opacity-60" }),
+                        e('div', { className: "absolute right-10 top-24 w-20 h-40 bg-green-600 rounded-t-full opacity-60" }),
+                        e('div', { className: "absolute left-20 bottom-10 transform scale-75" },
+                            e('div', { className: "w-20 h-24 bg-gray-400 rounded-lg relative" },
+                                e('div', { className: "absolute -bottom-2 left-8 w-4 h-8 bg-gray-400" })
+                            )
+                        ),
+                        e('div', { className: "relative" },
+                            e('div', { className: "w-16 h-20 bg-gray-300 rounded-lg mx-auto mb-2" },
+                                e('div', { className: "w-4 h-4 bg-black rounded-full absolute top-4 left-3" }),
+                                e('div', { className: "w-4 h-4 bg-black rounded-full absolute top-4 right-3" })
+                            ),
+                            e('div', {
+                                style: {
+                                    transform: `translateY(-${noseStretch * 0.5}px) scaleY(${1 + noseStretch * 0.01})`,
+                                    transition: 'transform 0.2s ease-out'
+                                },
+                                className: "w-6 h-12 bg-gray-500 mx-auto rounded-b-lg shadow-lg"
+                            })
+                        ),
+                        e('p', { className: "absolute bottom-4 text-center font-bold text-2xl text-gray-800" }, "El Hijo del Elefante")
+                    ),
+                    interactive: e('div', { className: "flex flex-col gap-4" },
+                        e('p', { className: "text-sm" }, "Haz clic en la nariz y arrastra para hacerla crecer:"),
+                        e('div', { className: "flex gap-2" },
+                            e('button', {
+                                onClick: () => setNoseStretch(Math.min(noseStretch + 20, 100)),
+                                className: "px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                            }, "↑ Estirar"),
+                            e('button', {
+                                onClick: () => setNoseStretch(Math.max(noseStretch - 20, 0)),
+                                className: "px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
+                            }, "↓ Encoger")
+                        ),
+                        e('div', { className: "text-xs text-gray-600" }, `Estiramiento: ${noseStretch}%`)
+                    )
+                },
+                {
+                    title: "EL PERSONAJE CURIOSO",
+                    description: "En tiempos remotos, el elefante no tenía trompa...",
+                    scene: e('div', { className: "w-full h-96 bg-gradient-to-b from-green-300 to-green-100 p-8 relative overflow-hidden" },
+                        e('div', { className: "absolute left-0 top-0 w-24 h-full bg-gradient-to-r from-green-700 to-transparent opacity-50" }),
+                        e('div', { className: "absolute right-0 top-0 w-24 h-full bg-gradient-to-l from-green-700 to-transparent opacity-50" }),
+                        e('div', {
+                            className: "absolute left-1/4 top-16 transform transition-all",
+                            style: { animation: 'bounce 2s infinite' }
+                        },
+                            e('div', { className: "w-24 h-32 bg-gray-400 rounded-xl relative" },
+                                e('div', { className: "absolute top-8 left-8 w-5 h-5 bg-black rounded-full" }),
+                                e('div', { className: "absolute top-8 right-8 w-5 h-5 bg-black rounded-full" }),
+                                e('div', { className: "absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-6 bg-gray-500" })
+                            )
+                        ),
+                        e('div', {
+                            className: "absolute right-1/4 top-1/3 transform",
+                            style: { animation: 'float 3s ease-in-out infinite' }
+                        },
+                            e('div', { className: "w-20 h-24 bg-gray-300 rounded-xl" },
+                                e('div', { className: "w-5 h-5 bg-black rounded-full absolute top-6 left-4" }),
+                                e('div', { className: "w-5 h-5 bg-black rounded-full absolute top-6 right-4" }),
+                                e('div', { className: "text-2xl absolute -top-4 left-1/2 transform -translate-x-1/2" }, "❓")
+                            )
+                        ),
+                        e('p', { className: "absolute bottom-4 left-4 text-sm text-gray-700 font-semibold w-1/2" }, "Un joven elefante lleno de curiosidad...")
+                    ),
+                    interactive: e('div', { className: "text-sm text-gray-600" }, "El elefantito está explorando y haciendo preguntas...")
+                },
+                {
+                    title: "LAS TÍAS Y TÍOS",
+                    description: "Preguntaba a su alta tía el avestruz...",
+                    scene: e('div', { className: "w-full h-96 bg-gradient-to-b from-blue-200 to-green-100 p-8 relative overflow-hidden" },
+                        e('div', { className: "absolute left-8 top-12" },
+                            e('div', { className: "w-8 h-20 bg-blue-600 rounded-full mx-auto", style: { animation: 'sway 2s ease-in-out infinite' } }),
+                            e('div', { className: "w-6 h-12 bg-blue-400 mx-auto" })
+                        ),
+                        e('div', { className: "absolute left-1/3 top-8" },
+                            e('div', { className: "w-6 h-32 bg-yellow-600 rounded-full mx-auto", style: { animation: 'wobble 2s ease-in-out infinite' } }),
+                            ...Array(8).fill(null).map((_, i) =>
+                                e('div', {
+                                    key: i,
+                                    className: "absolute w-2 h-2 bg-red-600 rounded-full",
+                                    style: { left: `${4 + i * 2}px`, top: `${8 + i * 3}px` }
+                                })
+                            )
+                        ),
+                        e('div', { className: "absolute left-2/3 top-40" },
+                            e('div', { className: "w-16 h-12 bg-purple-800 rounded-full" }),
+                            e('div', { className: "w-4 h-8 bg-purple-800 absolute left-2 -bottom-2" })
+                        ),
+                        e('div', { className: "absolute right-12 top-20" },
+                            e('div', { className: "w-10 h-14 bg-red-600 rounded-lg" }),
+                            e('div', { className: "w-6 h-6 bg-red-400 mx-auto -mt-1 rounded-full" })
+                        ),
+                        e('p', { className: "absolute bottom-4 text-xs text-gray-700" }, "¡Todos están aquí pero molestos con las preguntas! 👆")
+                    ),
+                    interactive: e('div', { className: "text-sm text-gray-600" }, "Las tías y tíos aparecen en diferentes alturas...")
+                },
+                {
+                    title: "EL VIAJE",
+                    description: "El elefantito se fue hacia el río Limpopo...",
+                    scene: e('div', { className: "w-full h-96 bg-gradient-to-b from-yellow-300 via-green-200 to-blue-300 p-8 relative overflow-hidden" },
+                        e('svg', { className: "absolute inset-0 w-full h-full", style: { pointerEvents: 'none' } },
+                            e('path', { d: "M 50 100 Q 100 50, 150 100 T 250 100 T 350 100", stroke: "#8B7355", strokeWidth: "30", fill: "none" })
+                        ),
+                        ...Array(3).fill(null).map((_, i) =>
+                            e('div', {
+                                key: i,
+                                className: "absolute text-3xl",
+                                style: {
+                                    left: `${20 + i * 30}%`,
+                                    top: `${30 + Math.sin(Date.now() / 1000 + i) * 5}px`,
+                                    animation: `swing ${2 + i * 0.5}s ease-in-out infinite`
+                                }
+                            }, "🍌")
+                        ),
+                        e('div', {
+                            className: "absolute left-1/4 bottom-24 text-4xl",
+                            style: { animation: 'walk 4s linear infinite' }
+                        }, "🐘"),
+                        e('div', {
+                            className: "absolute right-1/4 top-12 text-2xl",
+                            style: { animation: 'fly 3s ease-in-out infinite' }
+                        }, "🦅")
+                    ),
+                    interactive: e('div', { className: "text-sm text-gray-600" }, "El elefantito viaja con su comida... ¡el pájaro Kolokolo lo guía! 🦅")
+                },
+                {
+                    title: "¡EL COCODRILO!",
+                    description: "Encontró al cocodrilo en el río...",
+                    scene: e('div', { className: "w-full h-96 bg-gradient-to-b from-green-400 to-blue-400 p-8 relative overflow-hidden flex items-end justify-between" },
+                        e('div', {
+                            className: "absolute bottom-0 left-0 right-0 h-40 bg-blue-500 opacity-60",
+                            style: { backgroundImage: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%)', animation: 'wave 3s ease-in-out infinite' }
+                        }),
+                        e('div', { className: "absolute left-16 top-20 z-10" },
+                            e('div', { className: "text-4xl", style: { animation: 'wiggle 1s ease-in-out infinite' } }, "🐍")
+                        ),
+                        e('div', {
+                            className: "absolute right-1/3 bottom-20 z-20 text-6xl",
+                            style: { animation: 'jump 2s ease-in-out infinite', transform: 'scaleX(-1)' }
+                        }, "🐊"),
+                        e('div', {
+                            className: "absolute left-1/3 bottom-24 z-10 text-4xl",
+                            style: { animation: 'shake 0.3s ease-in-out infinite' }
+                        }, "🐘"),
+                        e('p', { className: "absolute top-4 left-4 text-xs font-bold text-red-700" }, "¡SORPRESA!")
+                    ),
+                    interactive: e('div', { className: "text-sm" },
+                        e('p', { className: "text-red-600 font-bold" }, "¡El cocodrilo aparece de repente! 🐊"),
+                        e('p', { className: "text-gray-600 text-xs mt-2" }, "Se mueve amenazante hacia el elefantito...")
+                    )
+                },
+                {
+                    title: "¡EL GRAN TIRÓN!",
+                    description: "El elefantito tira y tira... ¡la nariz se estira!",
+                    scene: e('div', { className: "w-full h-96 bg-gradient-to-b from-blue-300 to-blue-500 p-8 relative overflow-hidden flex items-center justify-center" },
+                        e('div', {
+                            className: "absolute left-12 text-5xl",
+                            style: { animation: 'shake 0.2s infinite' }
+                        }, "🐊"),
+                        e('svg', { className: "absolute inset-0 w-full h-full", style: { pointerEvents: 'none' } },
+                            e('line', { x1: "100", y1: "150", x2: `${200 + noseStretch * 1.5}`, y2: "150", stroke: "#333", strokeWidth: "3", strokeDasharray: "5,5" })
+                        ),
+                        e('div', {
+                            className: "absolute left-1/4",
+                            style: {
+                                width: `${100 + noseStretch * 1.5}px`,
+                                height: '20px',
+                                background: 'linear-gradient(90deg, #8B7355 0%, #A0826D 100%)',
+                                borderRadius: '10px',
+                                transform: 'translateX(-50%)',
+                                animation: 'pulse 0.5s ease-in-out'
+                            }
+                        }),
+                        e('div', {
+                            className: "absolute right-12 text-5xl",
+                            style: { animation: 'pull 0.5s ease-in-out infinite' }
+                        }, "🐘"),
+                        e('div', { className: "absolute bottom-20 right-1/3 text-3xl" }, "🐍"),
+                        e('p', { className: "absolute top-4 font-bold text-white text-lg" }, "¡ESTIRANDO LA NARIZ!")
+                    ),
+                    interactive: e('div', { className: "flex flex-col gap-4" },
+                        e('p', { className: "text-sm font-bold text-red-600" }, "¡Simula el tirón de la nariz! 💪"),
+                        e('input', {
+                            type: "range",
+                            min: "0",
+                            max: "100",
+                            value: noseStretch,
+                            onChange: (e) => setNoseStretch(Number(e.target.value)),
+                            className: "w-full h-3 bg-gray-300 rounded-lg appearance-none cursor-pointer"
+                        }),
+                        e('p', { className: "text-xs text-gray-600" }, `Presiona y arrastra: ${noseStretch}%`)
+                    )
+                },
+                {
+                    title: "¡LA TROMPA MÁGICA!",
+                    description: "¡La nariz se convirtió en una trompa útil!",
+                    scene: e('div', { className: "w-full h-96 bg-gradient-to-b from-green-300 to-green-100 p-8 relative overflow-hidden flex items-center justify-center" },
+                        e('div', { className: "relative" },
+                            e('div', { className: "w-20 h-24 bg-gray-400 rounded-lg mx-auto" },
+                                e('div', { className: "w-5 h-5 bg-black rounded-full absolute top-6 left-3" }),
+                                e('div', { className: "w-5 h-5 bg-black rounded-full absolute top-6 right-3" })
+                            ),
+                            e('div', {
+                                style: {
+                                    width: '30px',
+                                    height: '60px',
+                                    background: 'linear-gradient(90deg, #8B7355 0%, #A0826D 100%)',
+                                    borderRadius: '15px',
+                                    margin: '0 auto',
+                                    transform: `rotate(${trunkPosition}deg)`,
+                                    transformOrigin: 'top center',
+                                    transition: 'transform 0.3s ease-out'
+                                },
+                                className: "shadow-lg"
+                            })
+                        ),
+                        mouseFlying && e('div', {
+                            className: "absolute text-2xl",
+                            style: {
+                                left: `50%`,
+                                top: `30%`,
+                                animation: 'flutter 0.5s ease-in-out'
+                            }
+                        }, "🪰"),
+                        e('div', { className: "absolute left-12 text-3xl" }, "🍎"),
+                        e('div', { className: "absolute right-12 text-3xl" }, "🥕"),
+                        e('div', { className: "absolute bottom-4 flex gap-8 text-xs text-gray-700" },
+                            e('span', null, "✅ Ahuyenta moscas"),
+                            e('span', null, "✅ Agarra comida"),
+                            e('span', null, "✅ Carga barro")
+                        )
+                    ),
+                    interactive: e('div', { className: "flex flex-col gap-4" },
+                        e('p', { className: "text-sm font-bold" }, "¡Mueve la trompa! 👃"),
+                        e('div', { className: "flex gap-4" },
+                            e('button', {
+                                onClick: () => setTrunkPosition(Math.max(trunkPosition - 15, -45)),
+                                className: "px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                            }, "← Izquierda"),
+                            e('button', {
+                                onClick: () => setTrunkPosition(0),
+                                className: "px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600"
+                            }, "Arriba"),
+                            e('button', {
+                                onClick: () => setTrunkPosition(Math.min(trunkPosition + 15, 45)),
+                                className: "px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                            }, "Derecha →")
+                        ),
+                        e('button', {
+                            onClick: () => setMouseFlying(!mouseFlying),
+                            className: "px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600"
+                        }, mouseFlying ? '🪰 Espantar mosca' : '🪰 Llamar mosca')
+                    )
+                },
+                {
+                    title: "¡REGRESO A CASA!",
+                    description: "Ahora todos los elefantes tienen trompa...",
+                    scene: e('div', { className: "w-full h-96 bg-gradient-to-b from-orange-300 to-green-200 p-8 relative overflow-hidden" },
+                        e('div', {
+                            className: "absolute left-1/2 top-1/4 transform -translate-x-1/2 text-6xl",
+                            style: { animation: 'celebrate 1s ease-in-out infinite' }
+                        }, "🐘"),
+                        ...Array(4).fill(null).map((_, i) =>
+                            e('div', {
+                                key: i,
+                                className: "absolute text-4xl",
+                                style: {
+                                    left: `${15 + i * 20}%`,
+                                    top: `${60 + Math.sin(i) * 10}%`,
+                                    animation: `bob ${1.5 + i * 0.2}s ease-in-out infinite`
+                                }
+                            }, "🐘")
+                        ),
+                        e('div', { className: "absolute bottom-0 left-0 right-0 h-20 bg-blue-400 opacity-60" }),
+                        e('p', { className: "absolute top-4 left-4 text-sm font-bold text-gray-800" }, "¡Los elefantes descubrieron la utilidad de la trompa!"),
+                        e('p', { className: "absolute bottom-24 left-1/2 transform -translate-x-1/2 text-lg font-bold text-green-700" }, "🎉 ¡FIN! 🎉")
+                    ),
+                    interactive: e('div', { className: "text-center" },
+                        e('p', { className: "text-sm font-bold text-green-600" }, "¡La curiosidad llevó a un cambio positivo!"),
+                        e('p', { className: "text-xs text-gray-600 mt-2" }, "Todos los elefantes ahora tienen una trompa útil")
+                    )
+                }
+            ];
+
+            const nextPage = () => {
+                if (currentPage < pages.length - 1) setCurrentPage(currentPage + 1);
+            };
+
+            const prevPage = () => {
+                if (currentPage > 0) setCurrentPage(currentPage - 1);
+            };
+
+            const reset = () => {
+                setCurrentPage(0);
+                setNoseStretch(0);
+                setTrunkPosition(0);
+                setMouseFlying(false);
+            };
+
+            const page = pages[currentPage];
+
+            return e('div', { className: "min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 p-8" },
+                e('style', null, `
+                    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+                    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+                    @keyframes sway { 0%, 100% { transform: rotateZ(0deg); } 50% { transform: rotateZ(5deg); } }
+                    @keyframes wobble { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+                    @keyframes walk { 0% { left: 25%; } 100% { left: 50%; } }
+                    @keyframes fly { 0%, 100% { transform: translateX(0) translateY(0); } 50% { transform: translateX(20px) translateY(-20px); } }
+                    @keyframes wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+                    @keyframes jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+                    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+                    @keyframes pull { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-20px); } }
+                    @keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+                    @keyframes celebrate { 0%, 100% { transform: translate(-50%, 0) scale(1); } 50% { transform: translate(-50%, -10px) scale(1.1); } }
+                    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+                    @keyframes flutter { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(20deg); } }
+                    @keyframes swing { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(15deg); } }
+                    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+                `),
+                e('div', { className: "max-w-4xl mx-auto" },
+                    e('div', { className: "text-center mb-8" },
+                        e('h1', { className: "text-5xl font-bold text-white drop-shadow-lg mb-2" }, "📖 El Hijo del Elefante 🐘"),
+                        e('p', { className: "text-white text-lg drop-shadow" }, "Libro Pop-Up Interactivo")
+                    ),
+                    e('div', { className: "bg-white rounded-2xl shadow-2xl p-8 mb-8" },
+                        e('div', { className: "text-center mb-4" },
+                            e('h2', { className: "text-3xl font-bold text-gray-800" }, page.title),
+                            e('p', { className: "text-gray-600 text-sm mt-1" }, page.description)
+                        ),
+                        e('div', { className: "bg-gray-100 rounded-lg overflow-hidden mb-6 border-4 border-gray-300" }, page.scene),
+                        e('div', { className: "bg-blue-50 border-2 border-blue-200 rounded-lg p-4" }, page.interactive),
+                        e('div', { className: "text-center mt-6 text-gray-600 text-sm" }, `Página ${currentPage + 1} de ${pages.length}`)
+                    ),
+                    e('div', { className: "flex justify-between items-center gap-4" },
+                        e('button', {
+                            onClick: prevPage,
+                            disabled: currentPage === 0,
+                            className: "flex items-center gap-2 px-6 py-3 bg-white text-gray-800 rounded-lg font-bold hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transition"
+                        }, "← Anterior"),
+                        e('button', {
+                            onClick: reset,
+                            className: "flex items-center gap-2 px-6 py-3 bg-yellow-400 text-gray-800 rounded-lg font-bold hover:bg-yellow-500 shadow-lg transition"
+                        }, "↻ Reiniciar"),
+                        e('button', {
+                            onClick: nextPage,
+                            disabled: currentPage === pages.length - 1,
+                            className: "flex items-center gap-2 px-6 py-3 bg-white text-gray-800 rounded-lg font-bold hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transition"
+                        }, "Siguiente →")
+                    ),
+                    e('div', { className: "mt-8 bg-white rounded-lg p-6 shadow-lg" },
+                        e('h3', { className: "font-bold text-gray-800 mb-2" }, "📌 Cómo usar:"),
+                        e('ul', { className: "text-sm text-gray-700 space-y-1" },
+                            e('li', null, "✓ Navega por las páginas con los botones"),
+                            e('li', null, "✓ Interactúa con los elementos en cada página"),
+                            e('li', null, "✓ Estira la nariz como un acordeón 🎪"),
+                            e('li', null, "✓ Mueve la trompa en diferentes direcciones 👃"),
+                            e('li', null, "✓ ¡Observa todas las animaciones y efectos!")
+                        )
+                    )
+                )
+            );
+        }
+
+        ReactDOM.render(e(PopUpBookSimulator), document.getElementById('root'));
+    </script>
+</body>
+</html>
